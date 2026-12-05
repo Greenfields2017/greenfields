@@ -7,13 +7,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#products">Products</a>
-    <a href="#tips">Tips</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <nav>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <div id="menu" onclick="this.classList.remove('open')">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#tips">Tips</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </div>
+    </nav>
 
   <header id="home">
     <h1>Greenfields Agriculture</h1>
