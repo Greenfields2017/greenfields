@@ -23,3 +23,9 @@ nav { display: block; text-align: left; padding: 6px 12px; }
 #menu { display: none; }
 #menu.open { display: block; }
 #menu a { display: block; padding: 12px 6px; border-top: 1px solid #2e7d32; }
+nav { display: flex; justify-content: flex-start; align-items: center; gap: 10px; z-index: 10; }
+.brand { color: white; font-weight: bold; font-size: 1.2rem; }
+#menu, #menu.open { display: block; position: absolute; top: 100%; left: 0; width: 230px; background: white; box-shadow: 0 8px 20px rgba(0,0,0,0.25); border-radius: 0 0 16px 0; overflow: hidden; transition: 0.3s; }
+#menu { transform: translateX(-110%); visibility: hidden; }
+#menu.open { transform: none; visibility: visible; }
+#menu a { color: #1b5e20; padding: 14px 20px; border-top: 1px solid #e8f0e0; }
