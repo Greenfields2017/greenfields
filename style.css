@@ -27,6 +27,8 @@ nav { display: flex; justify-content: flex-start; align-items: center; gap: 10px
 #menu { transform: translateX(-110%); visibility: hidden; }
 #menu.open { transform: none; visibility: visible; }
 #menu a { display: block; color: #1b5e20; padding: 14px 20px; border-top: 1px solid #e8f0e0; }
+input, select { display: block; width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+button.btn { border: none; font-size: 1rem; }
 #menu.open { display: block; }
 #menu a { display: block; padding: 12px 6px; border-top: 1px solid #2e7d32; }
 nav { display: flex; justify-content: flex-start; align-items: center; gap: 10px; z-index: 10; }
