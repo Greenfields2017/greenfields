@@ -1,0 +1,20 @@
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: sans-serif; text-align: center; background: #f4f8ef; color: #222; line-height: 1.5; }
+nav { position: sticky; top: 0; display: flex; justify-content: space-around; background: #0f3d13; padding: 14px 0; font-size: 0.9rem; }
+nav a { color: white; text-decoration: none; font-weight: bold; }
+header { color: white; padding: 90px 16px; background: linear-gradient(135deg, #0f3d13, #43a047); }
+h1 { font-size: 2.4rem; line-height: 1.2; }
+h2 { color: #2e7d32; }
+section { background: white; padding: 24px 16px; margin: 16px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); scroll-margin-top: 60px; }
+img { width: 100%; border-radius: 12px; }
+.item { background: #f4f8ef; border-radius: 12px; padding: 16px; margin-top: 14px; border-top: 5px solid #f9a825; }
+.icon { font-size: 56px; }
+.price { font-size: 1.2rem; font-weight: bold; color: #1b5e20; }
+.btn { display: inline-block; background: #2e7d32; color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; }
+.light { background: white; color: #1b5e20; }
+.dark { background: #1b5e20; color: white; }
+.dark h2 { color: #ffd54f; }
+details { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+summary { font-weight: bold; }
+footer { background: #0f3d13; color: white; padding: 24px 24px 90px; }
+.float { position: fixed; right: 16px; bottom: 16px; background: #25d366; font-size: 28px; padding: 8px 14px; border-radius: 50%; text-decoration: none; }
