@@ -13,7 +13,7 @@ for (const [group, list] of Object.entries(data)) {
     const [price, unit] = rest.split("/");
     const cost = price ? `KSh ${Number(price).toLocaleString()} / ${unit}` : "Ask for price";
     const text = encodeURIComponent(`Hello Greenfields, I am interested in ${item}. Is it available?`);
-    cards += `<div class="card" data-g="${group}" data-n="${item.toLowerCase()}"><div class="pic">${group.split(" ")[0]}</div><b>${item}</b><div class="cost">${cost}</div><a class="btn" href="https://wa.me/254708146589?text=${text}">Order</a></div>`;
+    cards += `<div class="card" data-g="${group}" data-n="${item.toLowerCase()}"><div class="pic">${group.split(" ")[0]}</div><b>${item}</b><div class="cost" style="color:#fff">${cost}</div><a class="btn" href="https://wa.me/254708146589?text=${text}">Order</a></div>`;
   }
 }
 
