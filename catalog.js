@@ -30,7 +30,7 @@ css.textContent = `
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; }
 .card { display: flex; flex-direction: column; justify-content: space-between; align-items: center; border: 1px solid #ddd; border-radius: 10px; padding: 8px; }
 .pic { width: 100%; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 52px; background: #f4f8ef; border-radius: 8px; }
-.cost { color: #1b5e20; font-weight: bold; }
+.cost { color: #ffffff; font-weight: bold; }
 .card .btn { padding: 6px 18px; }
 .pager { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 .pager button.on { background: #2e7d32; color: white; }`;
