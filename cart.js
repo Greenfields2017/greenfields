@@ -1,9 +1,18 @@
 (function () {
   var PAYBILL = "522522", ACCOUNT = "1341039889";
+  // IntaSend publishable key (safe in website code). Use LIVE = true only with a live key.
+  var INTASEND_KEY = "ISPubKey_test_15e44b1c-274c-4989-9e57-40109a87367c", LIVE = false;
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem("gf-cart") || "{}") || {}; } catch (e) { cart = {}; }
   function save() { try { localStorage.setItem("gf-cart", JSON.stringify(cart)); } catch (e) {} }
   function money(n) { return "KSh " + n.toLocaleString(); }
+  function cartTotal() { var t = 0; Object.keys(cart).forEach(function (k) { t += cart[k].qty * cart[k].price; }); return t; }
+
+  // Load IntaSend checkout SDK
+  var sdk = document.createElement("script");
+  sdk.src = "https://unpkg.com/intasend-checkout-sdk";
+  sdk.async = true;
+  document.head.appendChild(sdk);
 
   var css = document.createElement("style");
   css.textContent = `
@@ -19,6 +28,8 @@
 #cartpanel .pay { background: #f4f8ef; padding: 12px; border-radius: 10px; margin: 10px 0; }
 #cartpanel .pay div { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
 #cartpanel .pay .copy { color: #1b5e20; border: 1px solid #2e7d32; border-radius: 8px; }
+#cartpanel details { margin: 10px 0; }
+#cartpanel #cpay { display: block; width: 100%; margin: 10px 0; }
 #ctotal { font-weight: bold; color: #1b5e20; font-size: 1.1rem; }
 #cerr { color: #a8281f; min-height: 1.2em; margin: 0 0 8px; }
 .add.done { background: #1b5e20; }`;
@@ -31,13 +42,18 @@
   panel.innerHTML = '<div class="sheet"><div class="head"><b>Your cart</b><button type="button" id="cclose" class="small" style="color:#222">Close</button></div>'
     + '<div id="clist"></div><p id="ctotal"></p>'
     + '<input id="cname" placeholder="Your name"><input id="cplace" placeholder="Delivery location">'
-    + '<div class="pay"><b>Pay with M-Pesa</b>'
+    + '<p id="cerr"></p>'
+    + '<button id="cpay" class="btn" type="button">Pay now with M-Pesa</button>'
+    + '<small>You will get an M-Pesa prompt on your phone. After you pay, your order goes to us on WhatsApp.</small>'
+    + '<details><summary>Or pay manually (Paybill)</summary>'
+    + '<div class="pay"><b>Pay with M-Pesa Paybill</b>'
     + '<div><span>Amount: <b id="paytotal"></b></span></div>'
     + '<div><span>Paybill: <b>' + PAYBILL + '</b></span><button type="button" class="small copy" data-copy="' + PAYBILL + '">Copy</button></div>'
     + '<div><span>Account number: <b>' + ACCOUNT + '</b></span><button type="button" class="small copy" data-copy="' + ACCOUNT + '">Copy</button></div>'
     + '<small>Pay in your M-Pesa app, then type the M-Pesa code you receive below.</small></div>'
     + '<input id="ccode" placeholder="M-Pesa code (after you pay)">'
-    + '<p id="cerr"></p><button id="csend" class="btn" type="button">Send order on WhatsApp</button> <button id="cclear" class="small" type="button">Clear cart</button></div>';
+    + '<button id="csend" class="btn" type="button">Send order on WhatsApp</button></details>'
+    + '<button id="cclear" class="small" type="button">Clear cart</button></div>';
   document.body.appendChild(fab);
   document.body.appendChild(panel);
 
@@ -69,6 +85,49 @@
     document.getElementById("paytotal").textContent = money(total);
   }
 
+  function buildMsg(name, place, payNote) {
+    var keys = Object.keys(cart);
+    var total = 0;
+    var lines = keys.map(function (k) { var i = cart[k]; total += i.qty * i.price; return "- " + i.qty + " x " + k + " (" + money(i.price) + "/" + i.unit + ") = " + money(i.qty * i.price); });
+    return "Hello Greenfields, I am " + name + ". I would like to order:\n" + lines.join("\n") + "\nTotal: " + money(total) + " (before any delivery fee).\nDeliver to: " + place + ".\n" + payNote;
+  }
+
+  function openWhatsApp(msg) {
+    window.location.href = "https://wa.me/254708146589?text=" + encodeURIComponent(msg);
+  }
+
+  function payNow() {
+    var name = document.getElementById("cname").value.trim();
+    var place = document.getElementById("cplace").value.trim();
+    var err = document.getElementById("cerr");
+    err.textContent = "";
+    if (!Object.keys(cart).length) { err.textContent = "Add something to your cart first."; return; }
+    if (!name || !place) { err.textContent = "Please enter your name and delivery location."; return; }
+    if (!window.IntaSend) { err.textContent = "Payment is still loading. Wait a moment and try again, or pay manually below."; return; }
+    var total = cartTotal();
+    var ref = "GF" + Date.now();
+    var parts = name.split(/\s+/);
+    var fields = { amount: total, currency: "KES", api_ref: ref, first_name: parts[0] };
+    if (parts.length > 1) fields.last_name = parts.slice(1).join(" ");
+    var msg = buildMsg(name, place, "Paid by M-Pesa prompt (ref: " + ref + ").");
+    panel.hidden = true;
+    try {
+      new window.IntaSend({ publicAPIKey: INTASEND_KEY, live: LIVE })
+        .on("COMPLETE", function () {
+          cart = {}; save(); render();
+          openWhatsApp(msg);
+        })
+        .on("FAILED", function () {
+          panel.hidden = false;
+          document.getElementById("cerr").textContent = "Payment failed. Please try again.";
+        })
+        .run(fields);
+    } catch (x) {
+      panel.hidden = false;
+      err.textContent = "Could not start payment. Please pay manually below.";
+    }
+  }
+
   document.addEventListener("click", function (e) {
     var add = e.target.closest ? e.target.closest(".add") : null;
     if (!add) return;
@@ -94,18 +153,15 @@
       save(); render(); return;
     }
     if (t.id === "cclear") { cart = {}; save(); render(); return; }
+    if (t.id === "cpay") { payNow(); return; }
     if (t.id === "csend") {
       var name = document.getElementById("cname").value.trim();
       var place = document.getElementById("cplace").value.trim();
       var code = document.getElementById("ccode").value.trim();
       var err = document.getElementById("cerr");
-      var keys = Object.keys(cart);
-      if (!keys.length) { err.textContent = "Add something to your cart first."; return; }
+      if (!Object.keys(cart).length) { err.textContent = "Add something to your cart first."; return; }
       if (!name || !place) { err.textContent = "Please enter your name and delivery location."; return; }
-      var total = 0;
-      var lines = keys.map(function (k) { var i = cart[k]; total += i.qty * i.price; return "- " + i.qty + " x " + k + " (" + money(i.price) + "/" + i.unit + ") = " + money(i.qty * i.price); });
-      var msg = "Hello Greenfields, I am " + name + ". I would like to order:\n" + lines.join("\n") + "\nTotal: " + money(total) + " (before any delivery fee).\nDeliver to: " + place + ".\nM-Pesa payment code: " + (code || "not paid yet");
-      window.location.href = "https://wa.me/254708146589?text=" + encodeURIComponent(msg);
+      openWhatsApp(buildMsg(name, place, "M-Pesa payment code: " + (code || "not paid yet")));
     }
   });
   render();
