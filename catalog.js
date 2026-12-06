@@ -4,7 +4,8 @@ const data = {
 "🌾 Cereals": "Maize=4000/bag,Green maize=40/cob,Wheat=220/kg,Rice=140/kg,Sorghum=200/kg,Finger millet=100/kg,Pearl millet=120/kg,Barley=100/kg,Oats=200/kg,Beans=380/kg,Green grams=250/kg,Cowpeas=200/kg,Pigeon peas=400/kg,Chickpeas=500/kg,Lentils=500/kg,Soya beans=500/kg,Groundnuts=400/kg,Dry peas=300/kg,Dolichos=600/kg,Black beans=400/kg",
 "🥛 Farm Foods": "Eggs=480/tray,Fresh milk=60/litre,Mursik=150/litre,Yoghurt=250/litre,Ghee=150/kg,Cheese=200/kg,Honey=1000/kg,Chicken=500/bird,Beef=800/kg,Goat meat=500/kg,Mutton=300/kg,Pork=400/kg,Rabbit meat=900/kg,Fish=800/kg,Mushrooms=80/punnet,Maize flour=150/kg,Wimbi flour=150/kg,Sunflower seeds=100/kg,Sesame=100/kg,Macadamia nuts=600/kg"
 };
-
+const icons = {};
+"Sukuma wiki=🥬|Spinach=🥬|Cabbage=🥬|Managu=🌿|Terere=🌿|Saget=🌿|Kunde leaves=🌿|Mrenda=🌿|Pumpkin leaves=🌿|Tomatoes=🍅|Onions=🧅|Spring onions=🧅|Leeks=🌿|Garlic=🧄|Ginger=🌿|Carrots=🥕|Irish potatoes=🥔|Sweet potatoes=🍠|Cassava=🥔|Arrowroots=🥔|Yams=🍠|Beetroot=🍠|Radish=🥕|Turnips=🥔|Cauliflower=🥦|Broccoli=🥦|Lettuce=🥬|Cucumber=🥒|Courgette=🥒|Eggplant=🍆|Capsicum=🫑|Chilli=🌶️|Okra=🌿|Pumpkin=🎃|Butternut=🎃|French beans=🌿|Snow peas=🌱|Garden peas=🌱|Coriander=🌿|Celery=🥬|Bananas=🍌|Mangoes=🥭|Avocados=🥑|Pawpaw=🍈|Pineapples=🍍|Watermelon=🍉|Sweet melon=🍈|Oranges=🍊|Tangerines=🍊|Lemons=🍋|Limes=🍋|Grapefruit=🍊|Passion fruit=🍇|Tree tomato=🍅|Guava=🍐|Apples=🍎|Pears=🍐|Plums=🍑|Peaches=🍑|Strawberries=🍓|Gooseberries=🍇|Mulberries=🍇|Grapes=🍇|Pomegranate=🍎|Coconut=🥥|Jackfruit=🍈|Custard apple=🍏|Loquats=🍑|Tamarind=🌰|Dragon fruit=🍓|Maize=🌽|Green maize=🌽|Wheat=🌾|Rice=🍚|Sorghum=🌾|Finger millet=🌾|Pearl millet=🌾|Barley=🌾|Oats=🌾|Beans=🌰|Green grams=🌱|Cowpeas=🌰|Pigeon peas=🌰|Chickpeas=🌰|Lentils=🌰|Soya beans=🌱|Groundnuts=🥜|Dry peas=🌰|Dolichos=🌰|Black beans=🌰|Eggs=🥚|Fresh milk=🥛|Mursik=🥛|Yoghurt=🥛|Ghee=🧈|Cheese=🧀|Honey=🍯|Chicken=🐔|Beef=🥩|Goat meat=🥩|Mutton=🥩|Pork=🥩|Rabbit meat=🐇|Fish=🐟|Mushrooms=🍄|Maize flour=🌽|Wimbi flour=🌾|Sunflower seeds=🌻|Sesame=🌱|Macadamia nuts=🥜".split("|").forEach(p => { const i = p.lastIndexOf("="); icons[p.slice(0, i)] = p.slice(i + 1); });
 let chips = '<button data-g="">All</button>', cards = "";
 for (const [group, list] of Object.entries(data)) {
   chips += `<button data-g="${group}">${group}</button>`;
@@ -13,7 +14,7 @@ for (const [group, list] of Object.entries(data)) {
     const [price, unit] = rest.split("/");
     const cost = price ? `KSh ${Number(price).toLocaleString()} / ${unit}` : "Ask for price";
     const text = encodeURIComponent(`Hello Greenfields, I am interested in ${item}. Is it available?`);
-    cards += `<div class="card" data-g="${group}" data-n="${item.toLowerCase()}"><div class="pic">${group.split(" ")[0]}</div><b>${item}</b><div class="cost" style="color:#fff">${cost}</div><button class="btn add" type="button" data-item="${item}" data-price="${price}" data-unit="${unit}">Add to cart</button></div>`;
+    cards += `<div class="card" data-g="${group}" data-n="${item.toLowerCase()}"><div class="pic">${icons[item] || "🌱"}</div>${group.split(" ")[0]}</div><b>${item}</b><div class="cost" style="color:#fff">${cost}</div><button class="btn add" type="button" data-item="${item}" data-price="${price}" data-unit="${unit}">Add to cart</button></div>`;
   }
 }
 
