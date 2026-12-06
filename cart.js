@@ -1,7 +1,7 @@
 (function () {
   var PAYBILL = "522522", ACCOUNT = "1341039889";
   // IntaSend publishable key (safe in website code). Use LIVE = true only with a live key.
-  var INTASEND_KEY = "ISPubKey_test_15e44b1c-274c-4989-9e57-40109a87367c", LIVE = false;
+  var INTASEND_KEY = "ISPubKey_test_15e44b1c-274c-4989-9e57-40109a87367c", LIVE = true;
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem("gf-cart") || "{}") || {}; } catch (e) { cart = {}; }
   function save() { try { localStorage.setItem("gf-cart", JSON.stringify(cart)); } catch (e) {} }
