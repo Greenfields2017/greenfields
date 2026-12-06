@@ -29,7 +29,7 @@
 #cartpanel .pay div { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
 #cartpanel .pay .copy { color: #1b5e20; border: 1px solid #2e7d32; border-radius: 8px; }
 #cartpanel details { margin: 10px 0; }
-#cartpanel #cpay { display: block; width: 100%; margin: 10px 0; }
+#cartpanel #cpay, #cartpanel #cpay + small { display: none; }
 #ctotal { font-weight: bold; color: #1b5e20; font-size: 1.1rem; }
 #cerr { color: #a8281f; min-height: 1.2em; margin: 0 0 8px; }
 .add.done { background: #1b5e20; }`;
